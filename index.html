@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Науковий комікс-квест: Таємниці органічної хімії</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Базовий стиль коміксів */
+        :root {
+            --bg-cream: #FBF6EA;
+            --bg-paper: #FFFDF7;
+            --ink: #1E1B18;
+            --accent-gold: #F4C430;
+            --accent-purple: #7B4B94;
+            --accent-teal: #2A9D8F;
+            --accent-red: #E76F51;
+            --accent-blue: #3B82F6;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(rgba(30, 27, 24, 0.08) 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+            color: var(--ink);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .comic-font {
+            font-family: 'Caveat', cursive;
+        }
+
+        .comic-panel {
+            background: var(--bg-paper);
+            border: 3.5px solid var(--ink);
+            box-shadow: 6px 6px 0px var(--ink);
+            border-radius: 14px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .comic-btn {
+            border: 3px solid var(--ink);
+            box-shadow: 4px 4px 0px var(--ink);
+            border-radius: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            transition: all 0.12s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .comic-btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--ink);
+        }
+
+        .comic-btn:active:not(:disabled) {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px var(--ink);
+        }
+
+        .comic-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .speech-bubble {
+            position: relative;
+            background: #FFFFFF;
+            border: 3px solid var(--ink);
+            border-radius: 20px;
+            box-shadow: 4px 4px 0px rgba(30, 27, 24, 0.2);
+        }
+
+        .comic-badge {
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0px var(--ink);
+            border-radius: 8px;
+            font-weight: 800;
+        }
+
+        /* Анімації для комікс-ефектів */
+        @keyframes popIn {
+            0% { transform: scale(0.5) rotate(-6deg); opacity: 0; }
+            70% { transform: scale(1.1) rotate(3deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px) rotate(-2deg); }
+            40% { transform: translateX(8px) rotate(2deg); }
+            60% { transform: translateX(-6px) rotate(-1deg); }
+            80% { transform: translateX(6px) rotate(1deg); }
+        }
+
+        @keyframes boomFlash {
+            0% { transform: scale(0.3); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 1; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        .sfx-text {
+            font-weight: 900;
+            text-transform: uppercase;
+            -webkit-text-stroke: 2px var(--ink);
+            text-shadow: 4px 4px 0px var(--ink);
+            letter-spacing: 0.05em;
+        }
+
+        /* Прогрес-бар */
+        .progress-track {
+            border: 3px solid var(--ink);
+            background: #EAE2D0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #F4C430, #E76F51);
+            height: 100%;
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Верхня панель навігації (Комікс-шапка) -->
+    <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-2">
+        <div class="comic-panel px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-[#FFF8E7]">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg border-3 border-[#1E1B18] bg-[#F4C430] flex items-center justify-center text-xl font-black shadow-[3px_3px_0px_#1E1B18]">
+                    C
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black leading-tight uppercase tracking-tight">
+                        Науковий комікс-квест
+                    </h1>
+                    <p class="text-xs sm:text-sm font-bold text-[#7B4B94]">
+                        Таємниці органічної хімії (від Велера до сучасності)
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="comic-badge bg-[#2A9D8F] text-white px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>Бали:</span>
+                    <span id="score-display" class="text-base font-black">0</span>
+                </div>
+                <button id="sound-toggle" class="comic-btn bg-white px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1" title="Увімкнути/вимкнути звук">
+                    <span id="sound-icon">🔊</span>
+                </button>
+                <button id="home-btn" class="comic-btn bg-[#F4C430] px-3 py-1.5 text-xs sm:text-sm hidden" onclick="goHome()">
+                    🏠 Меню
+                </button>
+            </div>
+        </div>
+
+        <!-- Прогрес-бар проходження квесту -->
+        <div id="progress-container" class="mt-3 hidden">
+            <div class="flex justify-between text-xs font-extrabold mb-1 uppercase">
+                <span id="level-label">Рівень 1 з 6</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-track h-4 w-full">
+                <div id="progress-fill" class="progress-fill w-0"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основна ігрова зона -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-4">
+        
+        <!-- ГОЛОВНЕ МЕНЮ -->
+        <section id="screen-home" class="animate-pop">
+            <div class="comic-panel p-6 sm:p-8 text-center mb-6 bg-white relative overflow-hidden">
+                <div class="inline-block comic-badge bg-[#F4C430] px-4 py-1 text-xs sm:text-sm uppercase mb-3 -rotate-1">
+                    Інтерактивний урок-пригода
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight mb-3 text-[#1E1B18]">
+                    Усі таємниці <span class="text-[#7B4B94]">органіки</span>
+                </h2>
+                <p class="max-w-2xl mx-auto text-sm sm:text-base font-semibold text-gray-700 mb-6">
+                    Пройди 6 захопливих комікс-завдань: спростуй міфи минулого, збери вибухові ізомери, порівняй Карбон із Силіцієм, проведи бромну пробу, розсортуй речовини на кухні Дарини та склади хронологічну стрічку!
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="startLevel(1)" class="comic-btn bg-[#E76F51] text-white px-8 py-4 text-lg sm:text-xl">
+                        ▶ Почати квест!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Картки рівнів -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div onclick="startLevel(1)" class="comic-panel p-5 bg-[#FFFDF7] hover:bg-[#FFF5D6] cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="comic-badge bg-[#F4C430] px-2.5 py-0.5 text-xs">РІВЕНЬ 1</span>
+                            <span id="status-lvl-1" class="text-xl">⬜</span>
+                        </div>
+                        <h3 class="text-lg font-black uppercase mb-1">Спростуй міф!</h3>
+                        <p class="text-xs font-semibold text-gray-600">Фрідріх Велер, «життєва сила» та фіолетовий мовеїн Перкіна.</p>
+                    </div>
+                </div>
+
+                <div onclick="startLevel(2)" class="comic-panel p-5 bg-[#FFFDF7] hover:bg-[#FCE8E6] cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="comic-badge bg-[#E76F51] text-white px-2.5 py-0.5 text-xs">РІВЕНЬ 2</span>
+                            <span id="status-lvl-2" class="text-xl">⬜</span>
+                        </div>
+                        <h3 class="text-lg font-black uppercase mb-1">Хімічний детектив</h3>
+                        <p class="text-xs font-semibold text-gray-600">Збери ізомери Лібіха та Велера і випробуй їх шпателем!</p>
+                    </div>
+                </div>
+
+                <div onclick="startLevel(3)" class="comic-panel p-5 bg-[#FFFDF7] hover:bg-[#E0F2F1] cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="comic-badge bg-[#2A9D8F] text-white px-2.5 py-0.5 text-xs">РІВЕНЬ 3</span>
+                            <span id="status-lvl-3" class="text-xl">⬜</span>
+                        </div>
+                        <h3 class="text-lg font-black uppercase mb-1">Карбон vs Силіцій</h3>
+                        <p class="text-xs font-semibold text-gray-600">Випробуй «Кремнійка» на міцність, Оксиген та дихання.</p>
+                    </div>
+                </div>
+
+                <div onclick="startLevel(4)" class="comic-panel p-5 bg-[#FFFDF7] hover:bg-[#F3E5F5] cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="comic-badge bg-[#7B4B94] text-white px-2.5 py-0.5 text-xs">РІВЕНЬ 4</span>
+                            <span id="status-lvl-4" class="text-xl">⬜</span>
+                        </div>
+                        <h3 class="text-lg font-black uppercase mb-1">Бромна проба</h3>
+                        <p class="text-xs font-semibold text-gray-600">Віртуальний дослід Фарадея та загадка кільця бензену.</p>
+                    </div>
+                </div>
+
+                <div onclick="startLevel(5)" class="comic-panel p-5 bg-[#FFFDF7] hover:bg-[#E3F2FD] cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="comic-badge bg-[#3B82F6] text-white px-2.5 py-0.5 text-xs">РІВЕНЬ 5</span>
+                            <span id="status-lvl-5" class="text-xl">⬜</span>
+                        </div>
+                        <h3 class="text-lg font-black uppercase mb-1">Кухня Дарини</h3>
+                        <p class="text-xs font-semibold text-gray-600">Розсортуй властивості солі, цукру та знайди винятки.</p>
+                    </div>
+                </div>
+
+                <div onclick="startLevel(6)" class="comic-panel p-5 bg-[#FFFDF7] hover:bg-[#FFF8E1] cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="comic-badge bg-[#1E1B18] text-white px-2.5 py-0.5 text-xs">РІВЕНЬ 6</span>
+                            <span id="status-lvl-6" class="text-xl">⬜</span>
+                        </div>
+                        <h3 class="text-lg font-black uppercase mb-1">Хронологічна стрічка</h3>
+                        <p class="text-xs font-semibold text-gray-600">Розстав відкриття органічної хімії від 1820-х до 1929 року.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- РІВЕНЬ 1: СПРОСТУЙ МІФ! -->
+        <section id="screen-level-1" class="hidden">
+            <div class="comic-panel p-5 sm:p-8 bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="comic-badge bg-[#F4C430] px-3 py-1 text-xs sm:text-sm">РІВЕНЬ 1 • СПРОСТУЙ МІФ!</span>
+                    <span id="l1-counter" class="text-sm font-black text-gray-600">Картка 1 / 5</span>
+                </div>
+
+                <div class="speech-bubble p-5 sm:p-6 mb-6 bg-[#FFFDF7] text-center">
+                    <p id="l1-statement" class="text-lg sm:text-2xl font-extrabold text-[#1E1B18]"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <button id="l1-btn-true" onclick="answerMyth(true)" class="comic-btn bg-[#2A9D8F] text-white py-4 px-6 text-lg">
+                        ✅ Правда (Наука)
+                    </button>
+                    <button id="l1-btn-false" onclick="answerMyth(false)" class="comic-btn bg-[#E76F51] text-white py-4 px-6 text-lg">
+                        ❌ Міф (Помилка минулого)
+                    </button>
+                </div>
+
+                <div id="l1-feedback" class="hidden p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm sm:text-base"></div>
+                <div class="text-right">
+                    <button id="l1-next-btn" onclick="nextMyth()" class="comic-btn bg-[#F4C430] px-6 py-3 hidden">
+                        Далі →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- РІВЕНЬ 2: ІЗОМЕРІЯ ЛІБІХА ТА ВЕЛЕРА -->
+        <section id="screen-level-2" class="hidden">
+            <div class="comic-panel p-5 sm:p-8 bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="comic-badge bg-[#E76F51] text-white px-3 py-1 text-xs sm:text-sm">РІВЕНЬ 2 • ХІМІЧНИЙ ДЕТЕКТИВ</span>
+                    <span class="text-xs sm:text-sm font-bold text-gray-600">Ізомерія: однаковий склад, різна будова</span>
+                </div>
+
+                <p class="text-sm sm:text-base font-bold mb-4 text-center">
+                    Натискай на атоми <span class="px-1.5 py-0.5 bg-gray-200 rounded border border-black">Ag</span> <span class="px-1.5 py-0.5 bg-gray-800 text-white rounded border border-black">C</span> <span class="px-1.5 py-0.5 bg-blue-600 text-white rounded border border-black">N</span> <span class="px-1.5 py-0.5 bg-red-500 text-white rounded border border-black">O</span> у правильному порядку, щоб зібрати обидві солі срібла!
+                </p>
+
+                <!-- Перемикач лабораторій -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <!-- Фульмінат (Лібіх) -->
+                    <div id="lab-fulminate" class="comic-panel p-4 bg-[#FFF5F5]">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-black uppercase text-base sm:text-lg text-[#E76F51]">1. Фульмінат срібла</h3>
+                            <span class="text-xs font-extrabold px-2 py-0.5 bg-white border-2 border-black rounded">Лібіх (Вибухова)</span>
+                        </div>
+                        <p class="text-xs font-semibold text-gray-600 mb-3">Підказка порядку: <strong>Ag – C – N – O</strong></p>
+                        
+                        <div id="slots-fulminate" class="flex items-center justify-center gap-2 min-h-[64px] bg-white border-2 border-dashed border-[#1E1B18] rounded-xl p-2 mb-3">
+                            <!-- Сюди додаються атоми -->
+                        </div>
+
+                        <div id="atoms-fulminate" class="flex justify-center gap-2 mb-3">
+                            <button onclick="addAtom('fulminate', 'C')" class="comic-btn w-12 h-12 bg-gray-800 text-white text-lg">C</button>
+                            <button onclick="addAtom('fulminate', 'O')" class="comic-btn w-12 h-12 bg-red-500 text-white text-lg">O</button>
+                            <button onclick="addAtom('fulminate', 'Ag')" class="comic-btn w-12 h-12 bg-gray-300 text-black text-base">Ag</button>
+                            <button onclick="addAtom('fulminate', 'N')" class="comic-btn w-12 h-12 bg-blue-600 text-white text-lg">N</button>
+                        </div>
+
+                        <div class="flex justify-between gap-2">
+                            <button onclick="resetAtoms('fulminate')" class="comic-btn bg-white px-3 py-1.5 text-xs">Скинути</button>
+                            <button id="hit-fulminate" onclick="strikeSpatula('fulminate')" class="comic-btn bg-[#E76F51] text-white px-4 py-1.5 text-xs hidden">
+                                🔨 Вдарити шпателем!
+                            </button>
+                        </div>
+                        <div id="sfx-fulminate" class="text-center mt-2 min-h-[36px]"></div>
+                    </div>
+
+                    <!-- Ціанат (Велер) -->
+                    <div id="lab-cyanate" class="comic-panel p-4 bg-[#F0F9F8]">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="font-black uppercase text-base sm:text-lg text-[#2A9D8F]">2. Ціанат срібла</h3>
+                            <span class="text-xs font-extrabold px-2 py-0.5 bg-white border-2 border-black rounded">Велер (Спокійна)</span>
+                        </div>
+                        <p class="text-xs font-semibold text-gray-600 mb-3">Підказка порядку: <strong>Ag – O – C – N</strong></p>
+                        
+                        <div id="slots-cyanate" class="flex items-center justify-center gap-2 min-h-[64px] bg-white border-2 border-dashed border-[#1E1B18] rounded-xl p-2 mb-3">
+                            <!-- Сюди додаються атоми -->
+                        </div>
+
+                        <div id="atoms-cyanate" class="flex justify-center gap-2 mb-3">
+                            <button onclick="addAtom('cyanate', 'N')" class="comic-btn w-12 h-12 bg-blue-600 text-white text-lg">N</button>
+                            <button onclick="addAtom('cyanate', 'Ag')" class="comic-btn w-12 h-12 bg-gray-300 text-black text-base">Ag</button>
+                            <button onclick="addAtom('cyanate', 'C')" class="comic-btn w-12 h-12 bg-gray-800 text-white text-lg">C</button>
+                            <button onclick="addAtom('cyanate', 'O')" class="comic-btn w-12 h-12 bg-red-500 text-white text-lg">O</button>
+                        </div>
+
+                        <div class="flex justify-between gap-2">
+                            <button onclick="resetAtoms('cyanate')" class="comic-btn bg-white px-3 py-1.5 text-xs">Скинути</button>
+                            <button id="hit-cyanate" onclick="strikeSpatula('cyanate')" class="comic-btn bg-[#2A9D8F] text-white px-4 py-1.5 text-xs hidden">
+                                🔨 Вдарити шпателем!
+                            </button>
+                        </div>
+                        <div id="sfx-cyanate" class="text-center mt-2 min-h-[36px]"></div>
+                    </div>
+                </div>
+
+                <div id="l2-feedback" class="hidden p-4 rounded-xl border-3 border-[#1E1B18] bg-[#FFF8E1] font-bold text-sm sm:text-base mb-4">
+                    🎉 Браво! Обидві солі випробувано! <strong>Ізомерія</strong> — це явище існування речовин з однаковим складом, але різною будовою (порядком з'єднання атомів).
+                </div>
+                <div class="text-right">
+                    <button id="l2-next-btn" onclick="startLevel(3)" class="comic-btn bg-[#F4C430] px-6 py-3 hidden">
+                        До Рівня 3 →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- РІВЕНЬ 3: КАРБОН ПРОТИ СИЛІЦІЮ -->
+        <section id="screen-level-3" class="hidden">
+            <div class="comic-panel p-5 sm:p-8 bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="comic-badge bg-[#2A9D8F] text-white px-3 py-1 text-xs sm:text-sm">РІВЕНЬ 3 • КАРБОН VS СИЛІЦІЙ</span>
+                    <span id="l3-counter" class="text-sm font-black text-gray-600">Раунд 1 / 3</span>
+                </div>
+
+                <div class="speech-bubble p-5 mb-6 bg-[#E0F2F1] text-center">
+                    <h3 id="l3-title" class="text-lg sm:text-xl font-black uppercase mb-1 text-[#1E1B18]"></h3>
+                    <p id="l3-question" class="text-sm sm:text-base font-bold text-gray-800"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <button id="l3-opt-a" onclick="answerCarbonSi(0)" class="comic-btn bg-[#F4C430] py-4 px-5 text-base sm:text-lg"></button>
+                    <button id="l3-opt-b" onclick="answerCarbonSi(1)" class="comic-btn bg-[#90CAF9] py-4 px-5 text-base sm:text-lg"></button>
+                </div>
+
+                <div id="l3-feedback" class="hidden p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm sm:text-base"></div>
+                <div class="text-right">
+                    <button id="l3-next-btn" onclick="nextCarbonSi()" class="comic-btn bg-[#F4C430] px-6 py-3 hidden">
+                        Далі →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- РІВЕНЬ 4: БРОМНА ПРОБА (БЕНЗЕН) -->
+        <section id="screen-level-4" class="hidden">
+            <div class="comic-panel p-5 sm:p-8 bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="comic-badge bg-[#7B4B94] text-white px-3 py-1 text-xs sm:text-sm">РІВЕНЬ 4 • БРОМНА ПРОБА</span>
+                    <span class="text-xs sm:text-sm font-bold text-gray-600">Майкл Фарадей (1825) & Кетлін Лонсдейл (1929)</span>
+                </div>
+
+                <p class="text-sm sm:text-base font-bold text-center mb-5">
+                    Візьми піпетку з рудою <strong>бромною водою</strong> і додай її в обидві пробірки, щоб перевірити наявність звичайних подвійних зв'язків!
+                </p>
+
+                <!-- Пробірки -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6 max-w-2xl mx-auto">
+                    <div class="comic-panel p-4 text-center bg-[#FFFDF7]">
+                        <h3 class="font-black uppercase mb-2">Пробірка А: Етен</h3>
+                        <div class="w-16 h-36 mx-auto border-4 border-[#1E1B18] rounded-b-full bg-gray-100 relative overflow-hidden mb-3">
+                            <div id="tube-ethene" class="w-full h-1/2 absolute bottom-0 bg-[#E67E22] transition-colors duration-700"></div>
+                        </div>
+                        <button id="btn-drop-ethene" onclick="dropBromine('ethene')" class="comic-btn bg-[#E76F51] text-white px-4 py-2 text-xs sm:text-sm">
+                            💧 Капнути бромну воду
+                        </button>
+                        <p id="res-ethene" class="text-xs font-extrabold mt-2 min-h-[20px]"></p>
+                    </div>
+
+                    <div class="comic-panel p-4 text-center bg-[#FFFDF7]">
+                        <h3 class="font-black uppercase mb-2">Пробірка Б: Бензен</h3>
+                        <div class="w-16 h-36 mx-auto border-4 border-[#1E1B18] rounded-b-full bg-gray-100 relative overflow-hidden mb-3">
+                            <div id="tube-benzene" class="w-full h-1/2 absolute bottom-0 bg-[#F9E79F] transition-colors duration-700"></div>
+                        </div>
+                        <button id="btn-drop-benzene" onclick="dropBromine('benzene')" class="comic-btn bg-[#7B4B94] text-white px-4 py-2 text-xs sm:text-sm">
+                            💧 Капнути бромну воду
+                        </button>
+                        <p id="res-benzene" class="text-xs font-extrabold mt-2 min-h-[20px]"></p>
+                    </div>
+                </div>
+
+                <!-- Питання після досліду -->
+                <div id="l4-quiz" class="hidden border-t-3 border-[#1E1B18] pt-5">
+                    <div class="speech-bubble p-4 mb-4 bg-[#F3E5F5]">
+                        <p class="font-extrabold text-sm sm:text-base">
+                            Питання: Що у 1929 році довела рентгенівським аналізом Кетлін Лонсдейл про кільце бензену?
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3 mb-4">
+                        <button onclick="answerBenzene(false, this)" class="comic-btn bg-white text-left px-4 py-3 text-sm font-bold normal-case">
+                            А) У кільці бензену подвійні зв'язки коротші за одинарні, тому воно криве.
+                        </button>
+                        <button onclick="answerBenzene(true, this)" class="comic-btn bg-white text-left px-4 py-3 text-sm font-bold normal-case">
+                            Б) Усі 6 сторін кільця абсолютно однакові, а 6 електронів вільно кружляють по всьому кільцю.
+                        </button>
+                        <button onclick="answerBenzene(false, this)" class="comic-btn bg-white text-left px-4 py-3 text-sm font-bold normal-case">
+                            В) Бензен складається з прямого ланцюга атомів Карбону.
+                        </button>
+                    </div>
+                    <div id="l4-feedback" class="hidden p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm"></div>
+                    <div class="text-right">
+                        <button id="l4-next-btn" onclick="startLevel(5)" class="comic-btn bg-[#F4C430] px-6 py-3 hidden">
+                            До Рівня 5 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- РІВЕНЬ 5: КУХНЯ ДАРИНИ ТА БОГДАНА (СОРТУВАННЯ) -->
+        <section id="screen-level-5" class="hidden">
+            <div class="comic-panel p-5 sm:p-8 bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="comic-badge bg-[#3B82F6] text-white px-3 py-1 text-xs sm:text-sm">РІВЕНЬ 5 • КУХНЯ ДАРИНИ ТА БОГДАНА</span>
+                    <span id="l5-counter" class="text-sm font-black text-gray-600">Картка 1 / 6</span>
+                </div>
+
+                <div class="speech-bubble p-5 mb-6 bg-[#E3F2FD] text-center">
+                    <p class="text-xs font-extrabold uppercase text-blue-800 mb-1">Розсортуй картку у правильну категорію:</p>
+                    <p id="l5-card-text" class="text-lg sm:text-2xl font-black text-[#1E1B18]"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                    <button onclick="answerKitchen('salt')" class="comic-btn bg-white py-4 px-3 text-sm sm:text-base flex flex-col items-center gap-1 hover:bg-gray-100">
+                        <span class="text-2xl">🧂</span>
+                        <span>Сіль (Неорганіка)</span>
+                        <span class="text-[11px] font-semibold text-gray-500 normal-case">Йонна ґратка</span>
+                    </button>
+                    <button onclick="answerKitchen('sugar')" class="comic-btn bg-[#FFF3E0] py-4 px-3 text-sm sm:text-base flex flex-col items-center gap-1 hover:bg-orange-100">
+                        <span class="text-2xl">🍬</span>
+                        <span>Цукор / Парафін</span>
+                        <span class="text-[11px] font-semibold text-gray-600 normal-case">Органіка (молекули)</span>
+                    </button>
+                    <button onclick="answerKitchen('exception')" class="comic-btn bg-[#EDE7F6] py-4 px-3 text-sm sm:text-base flex flex-col items-center gap-1 hover:bg-purple-100">
+                        <span class="text-2xl">⚠️</span>
+                        <span>Виняток</span>
+                        <span class="text-[11px] font-semibold text-gray-600 normal-case">Неорганічний Карбон</span>
+                    </button>
+                </div>
+
+                <div id="l5-feedback" class="hidden p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm sm:text-base"></div>
+                <div class="text-right">
+                    <button id="l5-next-btn" onclick="nextKitchen()" class="comic-btn bg-[#F4C430] px-6 py-3 hidden">
+                        Далі →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- РІВЕНЬ 6: ХРОНОЛОГІЧНА СТРІЧКА -->
+        <section id="screen-level-6" class="hidden">
+            <div class="comic-panel p-5 sm:p-8 bg-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="comic-badge bg-[#1E1B18] text-white px-3 py-1 text-xs sm:text-sm">РІВЕНЬ 6 • ХРОНОЛОГІЧНА СТРІЧКА</span>
+                    <span class="text-xs sm:text-sm font-bold text-gray-600">Від 1820-х до 1929 року</span>
+                </div>
+
+                <p class="text-sm sm:text-base font-bold text-center mb-4">
+                    Натискай на картки подій у правильному хронологічному порядку (від найдавнішої до найновішої)!
+                </p>
+
+                <!-- Зібрана стрічка -->
+                <div id="timeline-built" class="space-y-2 mb-5 min-h-[60px] p-3 bg-[#FFF8E7] border-3 border-dashed border-[#1E1B18] rounded-xl">
+                    <p id="timeline-placeholder" class="text-center text-xs font-bold text-gray-500 py-2">Твоя лінія часу з'явиться тут...</p>
+                </div>
+
+                <!-- Картки для вибору -->
+                <div id="timeline-pool" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="resetTimeline()" class="comic-btn bg-white px-4 py-2 text-xs sm:text-sm">↺ Скинути</button>
+                    <button id="l6-finish-btn" onclick="finishQuest()" class="comic-btn bg-[#2A9D8F] text-white px-6 py-3 text-sm sm:text-base hidden">
+                        🏆 Завершити квест!
+                    </button>
+                </div>
+                <div id="l6-feedback" class="hidden mt-4 p-4 rounded-xl border-3 border-[#1E1B18] font-bold text-sm"></div>
+            </div>
+        </section>
+
+        <!-- ФІНАЛЬНИЙ ЕКРАН (ПЕРЕМОГА) -->
+        <section id="screen-victory" class="hidden animate-pop">
+            <div class="comic-panel p-8 text-center bg-[#FFF8E7]">
+                <div class="text-6xl mb-3">🏆</div>
+                <h2 class="text-3xl sm:text-5xl font-black uppercase text-[#7B4B94] mb-2">
+                    Ти — Майстер Органіки!
+                </h2>
+                <p class="text-base sm:text-lg font-bold text-gray-700 mb-6">
+                    Усі 6 комікс-завдань пройдено! Тепер ти знаєш історію становлення органічної хімії не гірше за Велера, Перкіна та Кекуле!
+                </p>
+                <div class="inline-block comic-panel px-8 py-4 bg-white mb-6">
+                    <div class="text-xs font-extrabold uppercase text-gray-500">Твій фінальний рахунок</div>
+                    <div id="final-score" class="text-4xl font-black text-[#E76F51]">0</div>
+                </div>
+                <div>
+                    <button onclick="restartAll()" class="comic-btn bg-[#F4C430] px-8 py-4 text-lg">
+                        🔄 Пройти ще раз
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 text-xs font-bold text-gray-600">
+        Створено для інтерактивного уроку хімії • Візуальний стиль наукових коміксів
+    </footer>
+
+    <script>
+        // =========================
+        // СТАН ГРИ ТА ЗВУК (Web Audio)
+        // =========================
+        let score = 0;
+        let soundEnabled = true;
+        let completedLevels = new Set();
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'ok') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'err') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(140, now + 0.2);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'boom') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(120, now);
+                    osc.frequency.exponentialRampToValueAtTime(40, now + 0.4);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                }
+            } catch (e) {}
+        }
+
+        document.getElementById('sound-toggle').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        });
+
+        function addScore(points) {
+            score += points;
+            document.getElementById('score-display').textContent = score;
+        }
+
+        function markLevelComplete(lvl) {
+            completedLevels.add(lvl);
+            const badge = document.getElementById(`status-lvl-${lvl}`);
+            if (badge) badge.textContent = '✅';
+            updateProgress(lvl);
+        }
+
+        function updateProgress(currentLvl) {
+            const pct = Math.round((completedLevels.size / 6) * 100);
+            document.getElementById('level-label').textContent = `Рівень ${currentLvl} з 6`;
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('progress-fill').style.width = `${pct}%`;
+        }
+
+        function hideAllScreens() {
+            ['home', 'level-1', 'level-2', 'level-3', 'level-4', 'level-5', 'level-6', 'victory'].forEach(id => {
+                document.getElementById(`screen-${id}`).classList.add('hidden');
+            });
+        }
+
+        function goHome() {
+            hideAllScreens();
+            document.getElementById('screen-home').classList.remove('hidden');
+            document.getElementById('home-btn').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+        }
+
+        function startLevel(lvl) {
+            hideAllScreens();
+            document.getElementById(`screen-level-${lvl}`).classList.remove('hidden');
+            document.getElementById('home-btn').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+            updateProgress(lvl);
+
+            if (lvl === 1) initLevel1();
+            if (lvl === 2) initLevel2();
+            if (lvl === 3) initLevel3();
+            if (lvl === 4) initLevel4();
+            if (lvl === 5) initLevel5();
+            if (lvl === 6) initLevel6();
+        }
+
+        // =========================
+        // РІВЕНЬ 1: СПРОСТУЙ МІФ!
+        // =========================
+        const mythQuestions = [
+            {
+                text: "«Сечовину можна отримати лише в живих нирках людини чи собаки.»",
+                isTrue: false,
+                explanation: "Це МІФ (теорія «життєвої сили»). У 1828 році Фрідріх Велер отримав сечовину в лабораторії, просто нагрівши амоній ціанат!"
+            },
+            {
+                text: "«Фіолетовий барвник мовеїн першими навчилися добувати з морських молюсків.»",
+                isTrue: false,
+                explanation: "Це МІФ! З тисяч молюсків добували античний пурпур. А мовеїн у 1856 році випадково синтезував 18-річний Вільям Перкін із кам'яновугільної смоли."
+            },
+            {
+                text: "«Природа й лабораторія грають за одними хімічними правилами.»",
+                isTrue: true,
+                explanation: "ПРАВДА! Саме це довів синтез сечовини — органічні речовини підпорядковуються тим самим законам хімії."
+            },
+            {
+                text: "«Перкін намагався створити дешеві ліки від малярії (хінін), а отримав барвник.»",
+                isTrue: true,
+                explanation: "ПРАВДА! Він хотів допомогти людям подолати малярію, але невдалий чорний осад при змиванні спиртом засяяв яскравим фіолетовим кольором."
+            },
+            {
+                text: "«До складу організму людини входить лише 4 хімічні елементи.»",
+                isTrue: false,
+                explanation: "Це МІФ! У тілі людини близько 90 елементів. Але 4 елементи-органогени (C, H, O, N) утворюють майже всі органічні сполуки."
+            }
+        ];
+        let l1Index = 0;
+
+        function initLevel1() {
+            l1Index = 0;
+            renderMyth();
+        }
+
+        function renderMyth() {
+            const q = mythQuestions[l1Index];
+            document.getElementById('l1-counter').textContent = `Картка ${l1Index + 1} / ${mythQuestions.length}`;
+            document.getElementById('l1-statement').textContent = q.text;
+            document.getElementById('l1-feedback').classList.add('hidden');
+            document.getElementById('l1-next-btn').classList.add('hidden');
+            document.getElementById('l1-btn-true').disabled = false;
+            document.getElementById('l1-btn-false').disabled = false;
+        }
+
+        function answerMyth(choice) {
+            const q = mythQuestions[l1Index];
+            const fb = document.getElementById('l1-feedback');
+            document.getElementById('l1-btn-true').disabled = true;
+            document.getElementById('l1-btn-false').disabled = true;
+
+            if (choice === q.isTrue) {
+                playSound('ok');
+                addScore(10);
+                fb.className = "p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm sm:text-base bg-[#E0F2F1] text-[#0F5132] animate-pop";
+                fb.textContent = "✅ Правильно! +10 балів. " + q.explanation;
+            } else {
+                playSound('err');
+                fb.className = "p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm sm:text-base bg-[#FCE8E6] text-[#842029] animate-shake";
+                fb.textContent = "❌ Не зовсім. " + q.explanation;
+            }
+            fb.classList.remove('hidden');
+            const nextBtn = document.getElementById('l1-next-btn');
+            nextBtn.textContent = (l1Index < mythQuestions.length - 1) ? "Наступна картка →" : "До Рівня 2 →";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextMyth() {
+            l1Index++;
+            if (l1Index < mythQuestions.length) {
+                renderMyth();
+            } else {
+                markLevelComplete(1);
+                startLevel(2);
+            }
+        }
+
+        // =========================
+        // РІВЕНЬ 2: ІЗОМЕРІЯ (AgCNO vs AgOCN)
+        // =========================
+        const atomColors = {
+            'Ag': 'bg-gray-300 text-black',
+            'C': 'bg-gray-800 text-white',
+            'N': 'bg-blue-600 text-white',
+            'O': 'bg-red-500 text-white'
+        };
+        let stateL2 = {
+            fulminate: [],
+            cyanate: [],
+            testedFulminate: false,
+            testedCyanate: false
+        };
+
+        function initLevel2() {
+            stateL2 = { fulminate: [], cyanate: [], testedFulminate: false, testedCyanate: false };
+            resetAtoms('fulminate');
+            resetAtoms('cyanate');
+            document.getElementById('l2-feedback').classList.add('hidden');
+            document.getElementById('l2-next-btn').classList.add('hidden');
+            document.getElementById('sfx-fulminate').innerHTML = '';
+            document.getElementById('sfx-cyanate').innerHTML = '';
+        }
+
+        function addAtom(type, atom) {
+            if (stateL2[type].length >= 4 || stateL2[type].includes(atom)) return;
+            stateL2[type].push(atom);
+            renderAtoms(type);
+
+            const target = type === 'fulminate' ? ['Ag', 'C', 'N', 'O'] : ['Ag', 'O', 'C', 'N'];
+            if (stateL2[type].length === 4) {
+                const isCorrect = stateL2[type].every((val, i) => val === target[i]);
+                if (isCorrect) {
+                    playSound('ok');
+                    document.getElementById(`hit-${type}`).classList.remove('hidden');
+                } else {
+                    playSound('err');
+                    const container = document.getElementById(`slots-${type}`);
+                    container.classList.add('animate-shake');
+                    setTimeout(() => container.classList.remove('animate-shake'), 500);
+                }
+            }
+        }
+
+        function renderAtoms(type) {
+            const container = document.getElementById(`slots-${type}`);
+            container.innerHTML = '';
+            stateL2[type].forEach((atom, idx) => {
+                const el = document.createElement('div');
+                el.className = `w-11 h-11 rounded-lg border-3 border-black font-black flex items-center justify-center ${atomColors[atom]} shadow-[2px_2px_0px_#000]`;
+                el.textContent = atom;
+                container.appendChild(el);
+                if (idx < stateL2[type].length - 1) {
+                    const bond = document.createElement('span');
+                    bond.className = 'font-black text-lg';
+                    bond.textContent = '—';
+                    container.appendChild(bond);
+                }
+            });
+        }
+
+        function resetAtoms(type) {
+            stateL2[type] = [];
+            renderAtoms(type);
+            document.getElementById(`hit-${type}`).classList.add('hidden');
+        }
+
+        function strikeSpatula(type) {
+            const sfx = document.getElementById(`sfx-${type}`);
+            if (type === 'fulminate') {
+                playSound('boom');
+                document.getElementById('lab-fulminate').classList.add('animate-shake');
+                setTimeout(() => document.getElementById('lab-fulminate').classList.remove('animate-shake'), 500);
+                sfx.innerHTML = `<span class="sfx-text text-3xl text-[#F4C430] inline-block animate-pop">💥 БАХ! ВИБУХ!</span>`;
+                if (!stateL2.testedFulminate) { addScore(15); stateL2.testedFulminate = true; }
+            } else {
+                playSound('ok');
+                sfx.innerHTML = `<span class="font-black text-[#2A9D8F] text-base inline-block animate-pop">😌 Спокійна, стабільна сіль!</span>`;
+                if (!stateL2.testedCyanate) { addScore(15); stateL2.testedCyanate = true; }
+            }
+            document.getElementById(`hit-${type}`).disabled = true;
+
+            if (stateL2.testedFulminate && stateL2.testedCyanate) {
+                document.getElementById('l2-feedback').classList.remove('hidden');
+                document.getElementById('l2-next-btn').classList.remove('hidden');
+                markLevelComplete(2);
+            }
+        }
+
+        // =========================
+        // РІВЕНЬ 3: КАРБОН VS СИЛІЦІЙ
+        // =========================
+        const l3Rounds = [
+            {
+                title: "Раунд 1: Міцність скелета",
+                question: "Струсимо довгий ланцюжок! Які атоми міцно тримаються за своїх і не розсипаються?",
+                options: ["Ланцюжок C–C (Карбон)", "Ланцюжок Si–Si (Силіцій)"],
+                correct: 0,
+                feedbackOk: "Точно! Атом Карбону менший, зв'язок C–C дуже міцний — ідеально для довгих ланцюгів та кілець!",
+                feedbackErr: "ТРУС! Атом Силіцію більший, тому зв'язок Si–Si слабший — ланцюжки Кремнійка розлітаються!"
+            },
+            {
+                title: "Раунд 2: Атака Оксигену",
+                question: "Зустріч з атомами Оксигену! Хто збереже органічні ланцюги, а хто розпадеться на пісок?",
+                options: ["Карбон (C) — збалансована стійкість", "Силіцій (Si) — хапається за Оксиген"],
+                correct: 0,
+                feedbackOk: "Правильно! Карбон дає «золоту середину», а Силіцій при першій же нагоді перетворюється на SiO₂ (кварцовий пісок).",
+                feedbackErr: "ХРУСЬ! Кремнійко розсипався на кварцовий пісок (SiO₂)!"
+            },
+            {
+                title: "Раунд 3: Процес дихання",
+                question: "Що легше видихати живому організму як продукт окиснення?",
+                options: ["Легкий газ CO₂ (Карбон)", "Твердий пісок SiO₂ (Силіцій)"],
+                correct: 0,
+                feedbackOk: "Браво! Вуглекислий газ (CO₂) легко видихнути, а кремнієвій істоті довелося б кашляти піском: «Кхе! Пісок?!»",
+                feedbackErr: "Ой! Уяви, як важко легеням видихати твердий пісок SiO₂!"
+            }
+        ];
+        let l3Index = 0;
+
+        function initLevel3() {
+            l3Index = 0;
+            renderCarbonSi();
+        }
+
+        function renderCarbonSi() {
+            const r = l3Rounds[l3Index];
+            document.getElementById('l3-counter').textContent = `Раунд ${l3Index + 1} / 3`;
+            document.getElementById('l3-title').textContent = r.title;
+            document.getElementById('l3-question').textContent = r.question;
+            document.getElementById('l3-opt-a').textContent = r.options[0];
+            document.getElementById('l3-opt-b').textContent = r.options[1];
+            document.getElementById('l3-opt-a').disabled = false;
+            document.getElementById('l3-opt-b').disabled = false;
+            document.getElementById('l3-feedback').classList.add('hidden');
+            document.getElementById('l3-next-btn').classList.add('hidden');
+        }
+
+        function answerCarbonSi(idx) {
+            const r = l3Rounds[l3Index];
+            const fb = document.getElementById('l3-feedback');
+            document.getElementById('l3-opt-a').disabled = true;
+            document.getElementById('l3-opt-b').disabled = true;
+
+            if (idx === r.correct) {
+                playSound('ok');
+                addScore(10);
+                fb.className = "p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm sm:text-base bg-[#E0F2F1] text-[#0F5132]";
+                fb.textContent = "✅ " + r.feedbackOk;
+            } else {
+                playSound('err');
+                fb.className = "p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm sm:text-base bg-[#FCE8E6] text-[#842029]";
+                fb.textContent = "❌ " + r.feedbackErr;
+            }
+            fb.classList.remove('hidden');
+            const nextBtn = document.getElementById('l3-next-btn');
+            nextBtn.textContent = (l3Index < l3Rounds.length - 1) ? "Наступний раунд →" : "До Рівня 4 →";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextCarbonSi() {
+            l3Index++;
+            if (l3Index < l3Rounds.length) renderCarbonSi();
+            else { markLevelComplete(3); startLevel(4); }
+        }
+
+        // =========================
+        // РІВЕНЬ 4: БРОМНА ПРОБА
+        // =========================
+        let droppedEthene = false;
+        let droppedBenzene = false;
+
+        function initLevel4() {
+            droppedEthene = false;
+            droppedBenzene = false;
+            document.getElementById('tube-ethene').style.backgroundColor = '#E67E22';
+            document.getElementById('tube-benzene').style.backgroundColor = '#F9E79F';
+            document.getElementById('res-ethene').textContent = '';
+            document.getElementById('res-benzene').textContent = '';
+            document.getElementById('btn-drop-ethene').disabled = false;
+            document.getElementById('btn-drop-benzene').disabled = false;
+            document.getElementById('l4-quiz').classList.add('hidden');
+            document.getElementById('l4-feedback').classList.add('hidden');
+            document.getElementById('l4-next-btn').classList.add('hidden');
+        }
+
+        function dropBromine(tube) {
+            playSound('ok');
+            if (tube === 'ethene') {
+                droppedEthene = true;
+                document.getElementById('tube-ethene').style.backgroundColor = '#ECF0F1';
+                document.getElementById('res-ethene').textContent = '✨ Знебарвився! (є подвійні зв\'язки)';
+                document.getElementById('btn-drop-ethene').disabled = true;
+            } else {
+                droppedBenzene = true;
+                document.getElementById('tube-benzene').style.backgroundColor = '#D35400';
+                document.getElementById('res-benzene').textContent = '🟠 Лишився рудим! (особлива будова)';
+                document.getElementById('btn-drop-benzene').disabled = true;
+            }
+
+            if (droppedEthene && droppedBenzene) {
+                document.getElementById('l4-quiz').classList.remove('hidden');
+                addScore(10);
+            }
+        }
+
+        function answerBenzene(isCorrect, btn) {
+            const fb = document.getElementById('l4-feedback');
+            if (isCorrect) {
+                playSound('ok');
+                addScore(15);
+                fb.className = "p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm bg-[#E0F2F1] text-[#0F5132]";
+                fb.textContent = "✅ Ідеальна симетрія! 6 спільних електронів вільно кружляють по всьому кільцю бензену — тому всередині шестикутника малюють коло!";
+                document.getElementById('l4-next-btn').classList.remove('hidden');
+                markLevelComplete(4);
+            } else {
+                playSound('err');
+                fb.className = "p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm bg-[#FCE8E6] text-[#842029]";
+                fb.textContent = "❌ Спробуй ще раз! Згадай дослід Кетлін Лонсдейл 1929 року.";
+            }
+            fb.classList.remove('hidden');
+        }
+
+        // =========================
+        // РІВЕНЬ 5: КУХНЯ ДАРИНИ ТА БОГДАНА
+        // =========================
+        const kitchenCards = [
+            { text: "«Не тане навіть за 800 °C»", target: "salt", info: "Сіль має міцну йонну кристалічну ґратку." },
+            { text: "«Темніє та плавиться вже біля 190 °C»", target: "sugar", info: "Між молекулами цукру слабке притягання — вони легко розділяються." },
+            { text: "«У розчині йони вільні, реакція відбувається миттєво»", target: "salt", info: "Неорганічні йонні реакції проходять за частки секунди!" },
+            { text: "«У воді не розпадається на йони, неелектроліт»", target: "sugar", info: "Більшість органічних речовин мають молекулярну будову й не проводять струм." },
+            { text: "«Реакції повільні, потрібні нагрівання, каталізатор або ферменти»", target: "sugar", info: "Щоб вступити в реакцію, треба розірвати міцні ковалентні зв'язки всередині молекул." },
+            { text: "«Вуглекислий газ (CO₂) та карбонати»", target: "exception", info: "Хоч вони містять Карбон, це ВИНЯТКИ — вони належать до неорганічних речовин!" }
+        ];
+        let l5Index = 0;
+
+        function initLevel5() {
+            l5Index = 0;
+            renderKitchen();
+        }
+
+        function renderKitchen() {
+            const c = kitchenCards[l5Index];
+            document.getElementById('l5-counter').textContent = `Картка ${l5Index + 1} / ${kitchenCards.length}`;
+            document.getElementById('l5-card-text').textContent = c.text;
+            document.getElementById('l5-feedback').classList.add('hidden');
+            document.getElementById('l5-next-btn').classList.add('hidden');
+        }
+
+        function answerKitchen(choice) {
+            const c = kitchenCards[l5Index];
+            const fb = document.getElementById('l5-feedback');
+            if (choice === c.target) {
+                playSound('ok');
+                addScore(10);
+                fb.className = "p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm sm:text-base bg-[#E0F2F1] text-[#0F5132]";
+                fb.textContent = "✅ Влучно! " + c.info;
+            } else {
+                playSound('err');
+                fb.className = "p-4 rounded-xl border-3 border-[#1E1B18] mb-4 font-bold text-sm sm:text-base bg-[#FCE8E6] text-[#842029]";
+                fb.textContent = "❌ Не туди! " + c.info;
+            }
+            fb.classList.remove('hidden');
+            const nextBtn = document.getElementById('l5-next-btn');
+            nextBtn.textContent = (l5Index < kitchenCards.length - 1) ? "Наступна картка →" : "До фінального Рівня 6 →";
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextKitchen() {
+            l5Index++;
+            if (l5Index < kitchenCards.length) renderKitchen();
+            else { markLevelComplete(5); startLevel(6); }
+        }
+
+        // =========================
+        // РІВЕНЬ 6: ХРОНОЛОГІЧНА СТРІЧКА
+        // =========================
+        const timelineEvents = [
+            { order: 1, year: "Початок 1820-х", text: "Суперечка Лібіха і Велера щодо солей срібла" },
+            { order: 2, year: "1825 р.", text: "Фарадей виділяє «бікарбюрет водню» (бензен)" },
+            { order: 3, year: "1828 р.", text: "Велер у Берліні добуває сечовину без нирок" },
+            { order: 4, year: "1830 р.", text: "Берцеліус вводить термін «ізомерія»" },
+            { order: 5, year: "1856 р.", text: "Перкін випадково отримує фіолетовий мовеїн" },
+            { order: 6, year: "1865 р.", text: "Кекуле бачить сон про змію та пропонує кільце" },
+            { order: 7, year: "1929 р.", text: "Кетлін Лонсдейл підтверджує симетрію кільця бензену" }
+        ];
+        let nextExpectedOrder = 1;
+
+        function initLevel6() {
+            resetTimeline();
+        }
+
+        function resetTimeline() {
+            nextExpectedOrder = 1;
+            const built = document.getElementById('timeline-built');
+            built.innerHTML = `<p id="timeline-placeholder" class="text-center text-xs font-bold text-gray-500 py-2">Твоя лінія часу з'явиться тут...</p>`;
+            document.getElementById('l6-finish-btn').classList.add('hidden');
+            document.getElementById('l6-feedback').classList.add('hidden');
+
+            const pool = document.getElementById('timeline-pool');
+            pool.innerHTML = '';
+            // Перемішуємо картки
+            const shuffled = [...timelineEvents].sort(() => Math.random() - 0.5);
+            shuffled.forEach(ev => {
+                const btn = document.createElement('button');
+                btn.className = "comic-btn bg-white text-left p-3 text-xs sm:text-sm font-bold normal-case flex items-center gap-2";
+                btn.innerHTML = `<span class="px-2 py-0.5 bg-[#F4C430] border-2 border-black rounded text-[11px] font-black">${ev.year}</span> <span>${ev.text}</span>`;
+                btn.onclick = () => pickTimelineEvent(ev, btn);
+                pool.appendChild(btn);
+            });
+        }
+
+        function pickTimelineEvent(ev, btn) {
+            const fb = document.getElementById('l6-feedback');
+            if (ev.order === nextExpectedOrder) {
+                playSound('ok');
+                addScore(5);
+                btn.remove();
+                const ph = document.getElementById('timeline-placeholder');
+                if (ph) ph.remove();
+
+                const item = document.createElement('div');
+                item.className = "flex items-center gap-3 bg-white border-2 border-black rounded-lg p-2.5 font-bold text-xs sm:text-sm animate-pop";
+                item.innerHTML = `<span class="comic-badge bg-[#2A9D8F] text-white px-2 py-0.5 text-xs">${ev.order}. ${ev.year}</span> <span>${ev.text}</span>`;
+                document.getElementById('timeline-built').appendChild(item);
+
+                nextExpectedOrder++;
+                fb.classList.add('hidden');
+
+                if (nextExpectedOrder > timelineEvents.length) {
+                    markLevelComplete(6);
+                    document.getElementById('l6-finish-btn').classList.remove('hidden');
+                }
+            } else {
+                playSound('err');
+                btn.classList.add('animate-shake');
+                setTimeout(() => btn.classList.remove('animate-shake'), 400);
+                fb.className = "mt-4 p-3 rounded-xl border-3 border-[#1E1B18] font-bold text-xs sm:text-sm bg-[#FCE8E6] text-[#842029]";
+                fb.textContent = "⏳ Це ще не наступна подія! Подивись уважніше на дати.";
+                fb.classList.remove('hidden');
+            }
+        }
+
+        function finishQuest() {
+            playSound('ok');
+            hideAllScreens();
+            document.getElementById('screen-victory').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+        }
+
+        function restartAll() {
+            score = 0;
+            completedLevels.clear();
+            document.getElementById('score-display').textContent = '0';
+            for (let i = 1; i <= 6; i++) {
+                document.getElementById(`status-lvl-${i}`).textContent = '⬜';
+            }
+            goHome();
+        }
+    </script>
+</body>
+</html>
